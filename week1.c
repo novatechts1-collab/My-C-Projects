@@ -11,6 +11,7 @@ int main(void)
         scanf("%i", &obtained_marks);
         printf("Out of what?: ");
         scanf("%i", &total_marks);
+
         if (obtained_marks < 0)
         {
             printf("Obtained Marks can not be less than 0\nLet's try that again, shall we?\n");
@@ -19,6 +20,7 @@ int main(void)
         {
             printf("Total Marks can not be less than 1\nLet's try that again, shall we?\n");
         }
+
         if (obtained_marks > total_marks && total_marks >= 1 && obtained_marks > 0)
         {
             printf("Unless you're Albert Einstein,\nyour obtained marks can't be greater than the total marks\nLet's try that again, shall we?\n");
