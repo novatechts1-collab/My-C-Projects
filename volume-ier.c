@@ -70,7 +70,7 @@ void cube(float length)
 }
 void sphere(float radius)
 {
-    float calcVolume = pow(radius, 3) * 4 / 3 * pi;
+    float calcVolume = pow(radius, 3) * (float) 4 / 3 * pi;
     volume = calcVolume;
     if (volume < 1000000)
     {
