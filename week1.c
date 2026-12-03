@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+#include <windows.h>
 int main(void)
 {
     int total_marks;
@@ -14,10 +14,12 @@ int main(void)
 
         if (obtained_marks < 0)
         {
+            Beep(500, 200);
             printf("Obtained Marks can not be less than 0\nLet's try that again, shall we?\n");
         }
         if (total_marks < 1)
         {
+            
             printf("Total Marks can not be less than 1\nLet's try that again, shall we?\n");
         }
 
