@@ -5,28 +5,28 @@
 struct hasher
 {
     char letter;
-    int id;
+    int done;
     int counter;
 };
 
 int main(void)
 {
     struct hasher table[15] = {
-        {'a', 1, 0},
-        {'b', 2, 0},
-        {'c', 3, 0},
-        {'d', 4, 0},
-        {'e', 5, 0},
-        {'f', 6, 0},
-        {'g', 7, 0},
-        {'h', 8, 0},
-        {'i', 9, 0},
-        {'j', 10, 0},
-        {'k', 11, 0},
-        {'l', 12, 0},
-        {'m', 13, 0},
-        {'n', 14, 0},
-        {'o', 15, 0}};
+        {'a', 0, 0},
+        {'b', 0, 0},
+        {'c', 0, 0},
+        {'d', 0, 0},
+        {'e', 0, 0},
+        {'f', 0, 0},
+        {'g', 0, 0},
+        {'h', 0, 0},
+        {'i', 0, 0},
+        {'j', 0, 0},
+        {'k', 0, 0},
+        {'l', 0, 0},
+        {'m', 0, 0},
+        {'n', 0, 0},
+        {'o', 0, 0}};
     char input[50];
     printf("%32s\n", "Welcome to the Hasher");
     printf("Enter a string: ");
@@ -46,20 +46,29 @@ int main(void)
     int brake = 0;
     for (int k = 0; k < strlen(input); k++)
     {
-        for (int l = 0; l < strlen(input); l++)
+        for (int l = 0; l < 15; l++)
         {
-            
+
             if (input[k] == table[l].letter)
             {
+                if (table[l].done == 1)
+                {
+                    continue;
+                }
                 brake += table[l].counter;
+                table[l].done = 1;
                 Sleep(1000);
-                printf("%d %c's (%d) \t", table[l].counter, table[l].letter, brake);
+                printf("%d %c's (%d) \n", table[l].counter, table[l].letter, brake);
 
                 if (brake == strlen(input))
                 {
                     break;
                 }
             }
+        }
+        if (brake == strlen(input))
+        {
+            break;
         }
     };
 }
